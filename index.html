@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông tin sinh viên</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      max-width: 420px;
+      width: 100%;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1e293b;
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 12px;
+    }
+    .label {
+      font-weight: bold;
+      color: #475569;
+    }
+    .value {
+      color: #0f172a;
+      text-align: right;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>THÔNG TIN SINH VIÊN</h2>
+    <div class="row"><span class="label">Mã sinh viên:</span><span class="value" id="id">-</span></div>
+    <div class="row"><span class="label">Họ và tên:</span><span class="value" id="name">-</span></div>
+    <div class="row"><span class="label">Ngành học:</span><span class="value" id="major">-</span></div>
+    <div class="row"><span class="label">Email:</span><span class="value" id="email">-</span></div>
+    <div class="row"><span class="label">Học phí:</span><span class="value" id="fee">-</span></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("id").textContent = params.get("id") || "-";
+    document.getElementById("name").textContent = params.get("name") || "-";
+    document.getElementById("major").textContent = params.get("major") || "-";
+    document.getElementById("email").textContent = params.get("email") || "-";
+
+    const rawFee = params.get("fee");
+    if (rawFee && !isNaN(Number(rawFee))) {
+      document.getElementById("fee").textContent = Number(rawFee).toLocaleString("vi-VN") + " VND";
+    } else {
+      document.getElementById("fee").textContent = rawFee || "-";
+    }
+  </script>
+</body>
+</html>
